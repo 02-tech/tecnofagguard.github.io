@@ -631,3 +631,4 @@ strong { color: var(--texto); font-weight: 600; }
 @media (min-width: 1200px) { .topo-cta { order: 3; margin-left: 0; } .topo-nav { margin-left: auto; } }
 /* 25/12/2026: pré-cadastro só com a mensagem e o formulário */
 .pre-form { margin-top: 2.5rem; max-width: 46rem; }
+.rodape-registro { margin-top: 1.2rem; color: var(--texto-discreto); font-size: .76rem; }
