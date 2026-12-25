@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.imperialvolt.vendedor",
+      "sha256_cert_fingerprints": [
+        "F8:3B:60:F2:57:64:9A:EC:D7:03:E8:1B:ED:C3:48:47:8B:36:78:70:0E:ED:72:AC:93:B4:69:A9:84:E1:EE:71"
+      ]
+    }
+  }
+]
