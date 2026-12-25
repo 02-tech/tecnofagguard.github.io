@@ -1,16 +1,14 @@
-/* TECNOFAG GUARD®: pré-cadastro do Lote 1.
+/* TECNOFAG GUARD®: pré-cadastro.
    Envia só para o servidor da marca. Nada fica guardado no navegador.
-   Se o servidor não responder, o formulário monta a mensagem e oferece o WhatsApp. */
+   Se o servidor não responder, o formulário indica o Instagram oficial da marca. */
 (function () {
   "use strict";
   var form = document.getElementById("form-pre");
   if (!form || !window.fetch) return;
   var ENDERECO = "https://www.imperialvolt.com/tecnofag/pre-cadastro";
-  var WHATSAPP = "5524992144995";
   var aberto = Date.now();
   var status = document.getElementById("form-status");
   var botao = form.querySelector(".form-enviar");
-  var NOMES = { chaves: "Chaves", pet: "Pet (coleira)", mochila: "Mochila ou bolsa", equipamento: "Equipamento ou ferramenta", empresa: "Para minha empresa", contato: "Cartão de contato", outro: "Outro uso" };
 
   function erro(campo, texto) {
     var p = document.getElementById("pc-" + campo + "-erro");
@@ -51,28 +49,17 @@
     Object.keys(e).forEach(function (c) { erro(c, e[c]); if (!primeiro) primeiro = c; });
     if (primeiro) { var el = form.querySelector('[name="' + primeiro + '"]'); if (el) el.focus(); }
   }
-  function linkWhats(d) {
-    var q = form.quantidade.options[form.quantidade.selectedIndex].text;
-    var msg = ["Olá! Quero entrar no pré-cadastro do Lote 1 do TECNOFAG GUARD®.",
-      "Nome: " + d.nome, "Cidade: " + d.cidade,
-      "Uso: " + d.interesse.map(function (k) { return NOMES[k]; }).join(", "),
-      "Quantidade: " + q].join("\n");
-    return "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(msg);
+  function sucesso() {
+    form.innerHTML = '<div class="form-ok" tabindex="-1"><p class="form-ok-titulo">Pronto! Seu pré-cadastro foi recebido.</p><p>A equipe TECNOFAG GUARD® fala com você pelo WhatsApp informado. Acompanhe o <a href="https://www.instagram.com/tecnofagguard.com.br/" rel="noopener">Instagram oficial</a>.</p></div>';
+    form.querySelector(".form-ok").focus();
   }
-  function sucesso(posicao, jaEstava) {
-    var txt = posicao ? (jaEstava ? "Você já estava na lista: é o nº " + posicao + " do Lote 1." : "Pronto! Você é o nº " + posicao + " da lista do Lote 1.") : "Pronto! Seu pré-cadastro foi recebido.";
-    form.innerHTML = '<div class="form-ok" tabindex="-1"><p class="form-ok-titulo"></p><p>Quando chegar a sua vez, a equipe TECNOFAG GUARD® chama você no WhatsApp informado. Enquanto isso, acompanhe o <a href="https://www.instagram.com/tecnofagguard.com.br/" rel="noopener">Instagram oficial</a>.</p></div>';
-    var box = form.querySelector(".form-ok");
-    box.querySelector(".form-ok-titulo").textContent = txt;
-    box.focus();
-  }
-  function falha(d, texto) {
+  function falha(texto) {
     status.textContent = "";
     var p = document.createElement("span");
-    p.textContent = (texto || "Não conseguimos enviar agora.") + " ";
+    p.textContent = (texto || "Não conseguimos enviar agora. Tente de novo em instantes ou fale com a gente pelo") + " ";
     var a = document.createElement("a");
-    a.href = linkWhats(d); a.rel = "noopener"; a.target = "_blank";
-    a.textContent = "Enviar pelo WhatsApp";
+    a.href = "https://www.instagram.com/tecnofagguard.com.br/"; a.rel = "noopener"; a.target = "_blank";
+    a.textContent = "Instagram oficial";
     status.appendChild(p); status.appendChild(a);
   }
 
@@ -88,11 +75,11 @@
       .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { s: r.status, j: j }; }); })
       .then(function (r) {
         clearTimeout(tempo); botao.disabled = false;
-        if (r.s === 200 && r.j.ok) return sucesso(r.j.posicao, r.j.jaEstava);
+        if (r.s === 200 && r.j.ok) return sucesso();
         if (r.s === 422 && r.j.erros) { status.textContent = ""; return mostrarErros(r.j.erros); }
-        if (r.s === 429) return falha(d, "Muitos envios seguidos deste aparelho.");
-        falha(d);
+        if (r.s === 429) return falha("Muitos envios seguidos deste aparelho. Tente mais tarde ou fale com a gente pelo");
+        falha();
       })
-      .catch(function () { clearTimeout(tempo); botao.disabled = false; falha(d); });
+      .catch(function () { clearTimeout(tempo); botao.disabled = false; falha(); });
   });
 })();
