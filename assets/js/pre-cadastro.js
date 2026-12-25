@@ -5,7 +5,7 @@
   "use strict";
   var form = document.getElementById("form-pre");
   if (!form || !window.fetch) return;
-  var ENDERECO = "https://imperialvolt.com/tecnofag/pre-cadastro";
+  var ENDERECO = "https://www.imperialvolt.com/tecnofag/pre-cadastro";
   var WHATSAPP = "5524992144995";
   var aberto = Date.now();
   var status = document.getElementById("form-status");
